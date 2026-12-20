@@ -11,7 +11,7 @@ controllers:
         image:
           tag: v4.0.0
         env:
-          DB_HOSTNAME: 'immich-database-rw'
+          DB_HOSTNAME: 'immich-database-official-rw'
         
         envFrom:
           - secretRef:

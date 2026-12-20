@@ -1,0 +1,29 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: immich-database-official
+spec:
+  imageName: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
+  instances: 1
+  # My DB used to be the default postgres UID/GID of 999, so I set it to that to avoid permission issues with the volume
+  postgresUID: 999
+  postgresGID: 999
+  enablePDB: false
+  postgresql:
+    shared_preload_libraries:
+      - "vchord.so"
+  managed:
+    roles:
+      - name: immich
+        superuser: true
+        login: true
+  bootstrap:
+    initdb:
+      database: immich
+      owner: immich
+      secret:
+        name: immich-postgres-user
+
+  storage:
+    size: 10Gi
+    storageClass: longhorn-2-replicas
