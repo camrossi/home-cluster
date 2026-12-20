@@ -26,12 +26,6 @@ immich:
       # Automatically creating the library volume is not supported by this chart
       # You have to specify an existing PVC to use
       existingClaim: immich-media
-    cache:
-      enabled: true
-      type: persistentVolumeClaim
-      size: 1Gi
-      accessMode: ReadWriteOnce
-      storageClass: longhorn-2-replicas
 # Dependencies
 
 valkey:
@@ -66,6 +60,13 @@ server:
         - secretName: immich-ingress-key
           hosts:
             - immich.camsab.me
+  persistence:
+    cache:
+      enabled: true
+      type: persistentVolumeClaim
+      size: 1Gi
+      accessMode: ReadWriteOnce
+      storageClass: longhorn-2-replicas
 machine-learning:
   enabled: true
   persistence:
