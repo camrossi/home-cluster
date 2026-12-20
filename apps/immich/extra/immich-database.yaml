@@ -3,7 +3,7 @@ kind: Cluster
 metadata:
   name: immich-database
 spec:
-  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:18-1.1.1
+  imageName: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
   instances: 1
   enablePDB: false
   postgresql:
