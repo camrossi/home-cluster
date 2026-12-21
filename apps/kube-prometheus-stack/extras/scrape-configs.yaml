@@ -12,13 +12,13 @@ spec:
 apiVersion: monitoring.coreos.com/v1alpha1
 kind: ScrapeConfig
 metadata:
-  name: rpi4-tv
+  name: rpi5-tv
 spec:
   staticConfigs:
     - labels:
         job: node-exporter
       targets:
-        - rpi4-tv.camsab.me:9100
+        - rpi5-tv.camsab.me:9100
 ---
 apiVersion: monitoring.coreos.com/v1alpha1
 kind: ScrapeConfig
@@ -29,4 +29,4 @@ spec:
     - labels:
         job: rclone
       targets:
-        - rpi4-tv.camsab.me:5572
+        - rpi5-tv.camsab.me:5572
